@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0055aa" />
+  <title>Nexa AI Assistant</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <header>
+      <h1>Nexa AI Assistant</h1>
+    </header>
+
+    <main id="chat-container">
+      <div id="chat-box"></div>
+      <form id="chat-form">
+        <input
+          id="user-input"
+          autocomplete="off"
+          placeholder="Հարցրու Nexa-ին..."
+          required
+          type="text"
+        />
+        <button type="submit">Ուղարկել</button>
+      </form>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker
+        .register("service-worker.js")
+        .then(() => console.log("Service Worker գրանցված է"))
+        .catch((err) => console.log("Service Worker գրանցման սխալ:", err));
+    }
+  </script>
+</body>
+</html>
